@@ -46,3 +46,7 @@ next-env.d.ts
 # test output
 /test-results/
 /playwright-report/
+.env*.local
+
+# local notes with the public demo's admin login
+.demo-admin-credentials

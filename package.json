@@ -16,7 +16,8 @@
     "db:up": "docker compose up -d",
     "test:e2e": "playwright test",
     "db:demo": "tsx scripts/demo-data.ts",
-    "screenshots": "node scripts/screenshots.mjs"
+    "screenshots": "node scripts/screenshots.mjs",
+    "vercel-build": "tsx scripts/migrate.ts && next build"
   },
   "dependencies": {
     "bcryptjs": "^3.0.3",

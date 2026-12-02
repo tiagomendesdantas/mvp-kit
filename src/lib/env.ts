@@ -8,18 +8,24 @@ const schema = z.object({
   STRIPE_PRICE_ID: z.string().optional(),
   PLAN_PRICE_LABEL: z.string().default("£12"),
   PLAN_PRICE_CENTS: z.coerce.number().int().nonnegative().default(1200),
+  // Shown at the top of the member pages. Used by the public demo to tell visitors the PINs.
+  DEMO_NOTICE: z.string().optional(),
 });
 
 const blankToUndefined = (v: string | undefined) => (v && v.trim() !== "" ? v : undefined);
 
+// On Vercel the production address is known to the platform, so APP_URL need not be set by hand.
+const vercelUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : undefined;
+
 export const env = schema.parse({
   DATABASE_URL: blankToUndefined(process.env.DATABASE_URL),
-  APP_URL: blankToUndefined(process.env.APP_URL),
+  APP_URL: blankToUndefined(process.env.APP_URL) ?? vercelUrl,
   STRIPE_SECRET_KEY: blankToUndefined(process.env.STRIPE_SECRET_KEY),
   STRIPE_WEBHOOK_SECRET: blankToUndefined(process.env.STRIPE_WEBHOOK_SECRET),
   STRIPE_PRICE_ID: blankToUndefined(process.env.STRIPE_PRICE_ID),
   PLAN_PRICE_LABEL: blankToUndefined(process.env.PLAN_PRICE_LABEL),
   PLAN_PRICE_CENTS: blankToUndefined(process.env.PLAN_PRICE_CENTS),
+  DEMO_NOTICE: blankToUndefined(process.env.DEMO_NOTICE),
 });
 
 /**

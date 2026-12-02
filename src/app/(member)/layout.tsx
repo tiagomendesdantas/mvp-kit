@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { env } from "@/lib/env";
 
 // Static frame only. Who is signed in is decided inside each page (see lib/dal.ts).
 export default function MemberLayout({ children }: { children: React.ReactNode }) {
@@ -17,6 +18,11 @@ export default function MemberLayout({ children }: { children: React.ReactNode }
           </Link>
         </nav>
       </header>
+      {env.DEMO_NOTICE ? (
+        <p className="mb-5 rounded-xl border border-dashed border-muted/50 px-4 py-3 text-[13px] leading-relaxed text-muted" role="note">
+          <span className="font-mono text-[11px] tracking-[0.16em] text-stamp uppercase">Demo</span> {env.DEMO_NOTICE}
+        </p>
+      ) : null}
       {children}
     </div>
   );
