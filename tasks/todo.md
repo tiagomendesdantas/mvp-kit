@@ -16,12 +16,13 @@ free-tier demo (Vercel + Neon, Stripe in test mode).
 - [x] 9. End-to-end test of the whole path; access-control tests
 - [x] 10. README with labels, screenshots, what is and is not included; CI
 - [x] 11a. Publish the repository: https://github.com/tiagomendesdantas/mvp-kit (public), CI green on the first push
-- [ ] 11b. Deploy the demo and check it live (needs the owner's Vercel login; see below)
+- [x] 11b. Demo deployed and checked live: https://mvp-kit-red.vercel.app (Vercel + Neon free tier, demo billing)
 
 ## Needs the owner
 
 - [ ] Stripe test keys and price id (until then the demo runs on demo billing)
-- [ ] Vercel and Neon logins for the deploy, if the CLI is not already signed in
+- [x] Vercel login for the deploy (done 2026-12-01; Neon was provisioned through Vercel)
+- [ ] A license for the repository (there is none yet)
 
 ## Review (2026-12-01)
 
@@ -36,3 +37,15 @@ Found along the way and fixed:
   `connection()` first; the server log is clean in the test runs since.
 
 Not verified: the calls that need a live Stripe account (Checkout, portal, confirm on return).
+
+## Live demo check (2026-12-01)
+
+Run against https://mvp-kit-red.vercel.app with `E2E_BASE_URL` set: the join, photo, wrong
+PIN, redemption and used-up path passed, and so did the access-control test (signed-out and
+member-level requests to admin pages, the avatar route, the webhook without Stripe keys).
+Admin login and the overview page were checked by hand in a browser. The production log
+showed no errors and no 5xx responses for the period. The account the test created was
+removed afterwards; the 18 invented members from `npm run db:demo` are untouched.
+
+Not run against the live demo: the admin test that adds a partner and a perk, because it
+would leave test records on a public page. It passes in CI.

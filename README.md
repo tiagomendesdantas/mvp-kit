@@ -4,6 +4,8 @@
 
 [![CI](https://github.com/tiagomendesdantas/mvp-kit/actions/workflows/ci.yml/badge.svg)](https://github.com/tiagomendesdantas/mvp-kit/actions/workflows/ci.yml)
 
+**Live demo:** https://mvp-kit-red.vercel.app
+
 A base for small paid-membership products: accounts, profiles with a photo, one monthly
 subscription, and an admin area. It comes with one complete example built on top of it,
 **Corner Club**, a neighbourhood members' club where perks are redeemed in front of staff and
@@ -14,6 +16,19 @@ The businesses, members and numbers in the demo are invented.
 | Member card and perks | Redeeming at the counter | Admin overview |
 |---|---|---|
 | ![Member card with perks](docs/screenshots/member-card.png) | ![Redemption stamp](docs/screenshots/redeem-stamp.png) | ![Admin overview](docs/screenshots/admin-overview.png) |
+
+## Try the demo
+
+https://mvp-kit-red.vercel.app
+
+1. Create an account. Any invented email works: no email is sent, and no payment details are
+   asked for, because the demo runs on demo billing.
+2. Start the membership and open a perk.
+3. Tap "I am at the counter" and type the partner's PIN: Tide & Bean `4821`, Stillwater Yoga
+   `7350`, Flour & Salt Bakery `2096`, North Lane Books `6114`.
+
+The demo database is shared and may be reset at any time. The admin area is closed to
+visitors; the third screenshot above shows it.
 
 ## What this project covers
 
@@ -89,6 +104,13 @@ Set `STRIPE_SECRET_KEY`, `STRIPE_PRICE_ID` (a recurring monthly price) and
 `STRIPE_WEBHOOK_SECRET`, and point a webhook at `/api/stripe/webhook` for
 `checkout.session.completed` and the `customer.subscription.*` events. With all three set,
 demo billing switches itself off.
+
+### Deploying
+
+The demo runs on Vercel with a Neon Postgres database. `npm run vercel-build` applies the
+migrations and then builds, so a deployment needs `DATABASE_URL` and `AUTH_SECRET` set, plus
+the three Stripe variables to take payments. Seed once with `npm run db:seed` pointed at that
+database.
 
 ## Not included
 
