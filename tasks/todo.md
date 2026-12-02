@@ -15,7 +15,8 @@ free-tier demo (Vercel + Neon, Stripe in test mode).
 - [x] 8. Admin: overview, members, partners and perks, redemptions, demo renewal
 - [x] 9. End-to-end test of the whole path; access-control tests
 - [x] 10. README with labels, screenshots, what is and is not included; CI
-- [ ] 11. Publish the repository; deploy the demo; check the live demo
+- [x] 11a. Publish the repository: https://github.com/tiagomendesdantas/mvp-kit (public), CI green on the first push
+- [ ] 11b. Deploy the demo and check it live (needs the owner's Vercel login; see below)
 
 ## Needs the owner
 
