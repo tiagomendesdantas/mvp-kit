@@ -1,26 +1,91 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* Corner Club: warm paper, bottle green, a little gold. One light theme, on purpose. */
+@theme {
+  --color-paper: #f3ede2;
+  --color-surface: #fbf8f1;
+  --color-ink: #1b1a17;
+  --color-muted: #6f685c;
+  --color-line: #d9d0bf;
+  --color-club: #1d4a3c;
+  --color-club-deep: #143529;
+  --color-club-soft: #dde8e1;
+  --color-stamp: #b9472a;
+  --color-gold: #b08a3c;
+  --font-display: var(--font-fraunces), Georgia, serif;
+  --font-sans: var(--font-instrument), system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, monospace;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+  min-height: 100dvh;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+  font-weight: 560;
+  letter-spacing: -0.015em;
+}
+
+::selection {
+  background: var(--color-club);
+  color: var(--color-paper);
+}
+
+@layer components {
+  /* Shared button base, then one colour treatment each. */
+  .btn-primary,
+  .btn-quiet,
+  .btn-danger {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-[15px] font-semibold transition
+      focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-club disabled:opacity-50;
+  }
+  .btn-primary {
+    @apply bg-club text-paper hover:bg-club-deep;
+  }
+  .btn-quiet {
+    @apply border border-line bg-surface text-ink hover:border-ink;
+  }
+  .btn-danger {
+    @apply border border-stamp/40 bg-surface text-stamp hover:border-stamp;
+  }
+  .field {
+    @apply w-full rounded-xl border border-line bg-surface px-4 py-3 text-[16px] text-ink outline-none transition
+      placeholder:text-muted/70 focus:border-club focus:ring-2 focus:ring-club/15;
+  }
+  .label {
+    @apply mb-1.5 block text-[13px] font-semibold tracking-wide text-muted uppercase;
+  }
+  .sheet {
+    @apply rounded-2xl border border-line bg-surface;
+  }
+  .eyebrow {
+    @apply font-mono text-[11px] tracking-[0.18em] text-muted uppercase;
+  }
+  .notice {
+    @apply rounded-xl border border-stamp/30 bg-stamp/5 px-4 py-3 text-[14px] text-stamp;
+  }
+}
+
+/* The slow sheen across the member card: a screenshot freezes it. */
+@keyframes card-sheen {
+  0% { transform: translateX(-120%) skewX(-18deg); }
+  60%, 100% { transform: translateX(260%) skewX(-18deg); }
+}
+
+@keyframes stamp-in {
+  0% { transform: scale(2.2) rotate(-18deg); opacity: 0; }
+  60% { transform: scale(0.94) rotate(-9deg); opacity: 1; }
+  100% { transform: scale(1) rotate(-9deg); opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; }
 }
